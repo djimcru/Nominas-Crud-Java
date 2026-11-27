@@ -2,7 +2,8 @@ package org.example.service;
 
 import org.example.dao.EmpleadoDAO;
 import org.example.model.Empleado;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
@@ -11,10 +12,15 @@ import java.util.List;
  * Patrón Service Layer: aquí viven las reglas de negocio de los empleados.
  * Los Commands usan este servicio y nunca llaman directamente al DAO.
  */
+@Service
 public class EmpleadoService {
 
-    private final EmpleadoDAO empleadoDAO = new EmpleadoDAO();
+    private final EmpleadoDAO empleadoDAO;
 
+    @Autowired
+    public EmpleadoService(EmpleadoDAO empleadoDAO) {
+        this.empleadoDAO = empleadoDAO;
+    }
     public List<Empleado> listar() throws ServiceException {
         try {
             return empleadoDAO.listar();

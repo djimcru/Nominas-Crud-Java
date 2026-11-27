@@ -1,9 +1,9 @@
-# Nominas-Crud-Java (Unidad 3: MVC)
+# Nominas-Crud-Java (Unidad 4: Spring MVC)
 
-Aplicación web de gestión de empleados y nóminas, refactorizada a MVC con Front Controller.
+Aplicación web de gestión de empleados y nóminas, refactorizada a **Spring MVC** (Spring Framework 5.3, sin Spring Boot).
 
 ## Requisitos
-- Java 17 o superior
+- Java 17 o superior (probado con JDK 21)
 - Maven
 - MariaDB
 
@@ -17,9 +17,9 @@ Aplicación web de gestión de empleados y nóminas, refactorizada a MVC con Fro
 4. Abrir http://localhost:8080/Nominas-Crud-Java/
 
 ## Estructura
-- `controller`: Front Controller (único servlet, `/app/*`)
-- `command`: Command y CommandFactory
-- `service`: capa de servicio (reglas de negocio)
-- `dao` / `model`: acceso a datos y entidades
-- `util`: ConexionBD (Singleton)
+- `web`: controladores Spring MVC (`@Controller`) de inicio, empleados y nóminas
+- `service`: capa de servicio (`@Service`, reglas de negocio)
+- `dao` / `model`: acceso a datos (`@Repository`, JDBC con `DataSource`) y entidades
+- `WEB-INF/web.xml`: declara el `DispatcherServlet` y el filtro de codificación UTF-8
+- `WEB-INF/nominas-servlet.xml`: configuración de Spring (escaneo de componentes, `DataSource`, resolutor de vistas)
 - `WEB-INF/views`: vistas JSP con JSTL

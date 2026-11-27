@@ -3,7 +3,8 @@ package org.example.service;
 import org.example.dao.EmpleadoDAO;
 import org.example.dao.NominaDAO;
 import org.example.model.Nomina;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
@@ -11,11 +12,16 @@ import java.util.List;
 /**
  * Patrón Service Layer: reglas de negocio de las nóminas.
  */
+@Service
 public class NominaService {
+    private final NominaDAO nominaDAO;
+    private final EmpleadoDAO empleadoDAO;
 
-    private final NominaDAO nominaDAO = new NominaDAO();
-    private final EmpleadoDAO empleadoDAO = new EmpleadoDAO();
-
+    @Autowired
+    public NominaService(NominaDAO nominaDAO, EmpleadoDAO empleadoDAO) {
+        this.nominaDAO = nominaDAO;
+        this.empleadoDAO = empleadoDAO;
+    }
     public List<Nomina> listar() throws ServiceException {
         try {
             return nominaDAO.listar();

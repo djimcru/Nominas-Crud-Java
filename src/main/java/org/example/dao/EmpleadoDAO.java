@@ -1,8 +1,10 @@
 package org.example.dao;
 
 import org.example.model.Empleado;
-import org.example.util.ConexionBD;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,14 +12,22 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class EmpleadoDAO {
+
+    private final DataSource dataSource;
+
+    @Autowired
+    public EmpleadoDAO(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     public List<Empleado> listar() throws SQLException {
         List<Empleado> empleados = new ArrayList<>();
 
         String sql = "SELECT dni, nombre, sexo, categoria, anyos FROM empleados";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -40,7 +50,7 @@ public class EmpleadoDAO {
     public Empleado buscarPorDni(String dni) throws SQLException {
         String sql = "SELECT dni, nombre, sexo, categoria, anyos FROM empleados WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);
@@ -64,7 +74,7 @@ public class EmpleadoDAO {
     public boolean insertar(Empleado empleado) throws SQLException {
         String sql = "INSERT INTO empleados (dni, nombre, sexo, categoria, anyos) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, empleado.getDni());
@@ -80,7 +90,7 @@ public class EmpleadoDAO {
     public boolean actualizar(Empleado empleado) throws SQLException {
         String sql = "UPDATE empleados SET nombre = ?, sexo = ?, categoria = ?, anyos = ? WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, empleado.getNombre());
@@ -96,7 +106,7 @@ public class EmpleadoDAO {
     public boolean eliminar(String dni) throws SQLException {
         String sql = "DELETE FROM empleados WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);

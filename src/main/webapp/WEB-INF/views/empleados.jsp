@@ -18,7 +18,7 @@
             <h1>Gestión de empleados</h1>
             <p>Registra y administra los datos de tu equipo.</p>
         </div>
-        <a class="enlace-cabecera" href="${ctx}/app/inicio">← Volver al inicio</a>
+        <a class="enlace-cabecera" href="${ctx}/inicio">← Volver al inicio</a>
     </header>
         <c:if test="${not empty error}">
             <div style="background:#fde8e8; color:#9b1c1c; border:1px solid #f5b5b5;
@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        <form action="${ctx}/app/empleados/insertar" method="post" class="formulario-grid">
+        <form action="${ctx}/empleados/insertar" method="post" class="formulario-grid">
 
             <div class="campo">
                 <label for="dni">DNI</label>
@@ -109,7 +109,7 @@
                                 <td><span class="etiqueta-dato"><c:out value="${e.categoria}"/></span></td>
                                 <td><c:out value="${e.anyos}"/> años</td>
                                 <td>
-                                    <form action="${ctx}/app/empleados/eliminar" method="post"
+                                    <form action="${ctx}/empleados/eliminar" method="post"
                                           class="form-accion"
                                           onsubmit="return confirm('¿Seguro que quieres eliminar este empleado?');">
                                         <input type="hidden" name="dni" value="<c:out value='${e.dni}'/>">
@@ -126,7 +126,7 @@
     </section>
 
     <footer class="pie">
-        <a href="${ctx}/app/inicio">← Volver al panel principal</a>
+        <a href="${ctx}/inicio">← Volver al panel principal</a>
     </footer>
 
 </main>

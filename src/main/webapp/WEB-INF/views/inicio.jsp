@@ -17,16 +17,14 @@
         <section class="panel">
             <h2>Gestión de empleados</h2>
             <p>Registra, consulta, modifica y elimina empleados.</p>
-            <a href="${pageContext.request.contextPath}/app/empleados/listar">
-                <button type="button">Gestionar empleados</button>
+<a href="${pageContext.request.contextPath}/empleados/listar">                <button type="button">Gestionar empleados</button>
             </a>
         </section>
 
         <section class="panel">
             <h2>Gestión de nóminas</h2>
             <p>Consulta y calcula las nóminas de los empleados.</p>
-               <a href="${pageContext.request.contextPath}/app/nominas/listar">
-                <button type="button">Gestionar nóminas</button>
+<a href="${pageContext.request.contextPath}/nominas/listar">                <button type="button">Gestionar nóminas</button>
             </a>
         </section>
     </main>

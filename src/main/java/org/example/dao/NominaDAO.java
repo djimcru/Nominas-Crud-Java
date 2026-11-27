@@ -1,8 +1,10 @@
 package org.example.dao;
 
 import org.example.model.Nomina;
-import org.example.util.ConexionBD;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,14 +12,22 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class NominaDAO {
+
+    private final DataSource dataSource;
+
+    @Autowired
+    public NominaDAO(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     public List<Nomina> listar() throws SQLException {
         List<Nomina> nominas = new ArrayList<>();
 
         String sql = "SELECT dni, sueldo FROM nominas";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -35,7 +45,7 @@ public class NominaDAO {
     public Nomina buscarPorDni(String dni) throws SQLException {
         String sql = "SELECT dni, sueldo FROM nominas WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);
@@ -56,7 +66,7 @@ public class NominaDAO {
     public boolean insertar(Nomina nomina) throws SQLException {
         String sql = "INSERT INTO nominas (dni, sueldo) VALUES (?, ?)";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, nomina.getDni());
@@ -69,7 +79,7 @@ public class NominaDAO {
     public boolean actualizar(Nomina nomina) throws SQLException {
         String sql = "UPDATE nominas SET sueldo = ? WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setBigDecimal(1, nomina.getSueldo());
@@ -82,7 +92,7 @@ public class NominaDAO {
     public boolean eliminar(String dni) throws SQLException {
         String sql = "DELETE FROM nominas WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.getInstance().getConexion();
+        try (Connection conexion = dataSource.getConnection();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);

@@ -20,7 +20,7 @@
             <h1>Gestión de nóminas</h1>
             <p>Registra, consulta y actualiza los salarios de los empleados.</p>
         </div>
-        <a class="enlace-cabecera" href="${ctx}/app/inicio">← Volver al inicio</a>
+        <a class="enlace-cabecera" href="${ctx}/inicio">← Volver al inicio</a>
     </header>
         <c:if test="${not empty error}">
             <div style="background:#fde8e8; color:#9b1c1c; border:1px solid #f5b5b5;
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        <form action="${ctx}/app/nominas/insertar" method="post"
+        <form action="${ctx}/nominas/insertar" method="post"
               class="formulario-grid formulario-nomina">
 
             <div class="campo">
@@ -100,7 +100,7 @@
                                 </td>
 
                                 <td>
-                                    <form action="${ctx}/app/nominas/actualizar" method="post"
+                                    <form action="${ctx}/nominas/actualizar" method="post"
                                           class="form-actualizar">
                                         <input type="hidden" name="dni" value="<c:out value='${n.dni}'/>">
                                         <input type="number" name="sueldo"
@@ -112,7 +112,7 @@
                                 </td>
 
                                 <td>
-                                    <form action="${ctx}/app/nominas/eliminar" method="post"
+                                    <form action="${ctx}/nominas/eliminar" method="post"
                                           class="form-accion"
                                           onsubmit="return confirm('¿Seguro que quieres eliminar esta nómina?');">
                                         <input type="hidden" name="dni" value="<c:out value='${n.dni}'/>">
@@ -129,7 +129,7 @@
     </section>
 
     <footer class="pie">
-        <a href="${ctx}/app/inicio">← Volver al panel principal</a>
+        <a href="${ctx}/inicio">← Volver al panel principal</a>
     </footer>
 
 </main>
